@@ -1,23 +1,29 @@
 import json
 from datetime import datetime, timezone
 from pathlib import Path
-from ratings import rate
+if __package__:
+    from .ratings import rate
+else:
+    from ratings import rate
 
 DATA = Path(__file__).resolve().parents[1] / "site/data"
 
 
+def qualifies(minutes, team_games):
+    return team_games > 0 and minutes * 82 >= 500 * team_games
+
+
 def build(tables, year):
-    # Prorate the final 500-minute cutoff as the regular season progresses.
-    games = max(r["GP"] for r in tables["base"].values())
-    cutoff = round(500 * min(games, 82) / 82)
+    team_games = {t['TEAM_ID']: t['GP'] for t in tables['teams'].values()}
     rows = []
     for i, b in tables["base"].items():
-        if b["MIN"] < cutoff:
+        games = team_games[b["TEAM_ID"]]
+        if not qualifies(b["MIN"], games):
             continue
         r, a, d, h, f = [tables[k][i] for k in ("rate", "advanced", "defense", "hustle", "dashboard")]
         p = tables["passing"].get(i, {})
         row = dict(id=int(i), name=b["PLAYER_NAME"], team=b["TEAM_ABBREVIATION"],
-                   age=int(b["AGE"]), gp=b["GP"], min=round(b["MIN"], 1),
+                   age=int(b["AGE"]), gp=b["GP"], teamGames=games, min=b["MIN"],
                    fg=b["FGM"], fga=b["FGA"], three=b["FG3M"], tpa=b["FG3A"],
                    ft=b["FTM"], fta=b["FTA"], pts=b["PTS"], tov=b["TOV"], ast=b["AST"],
                    fg100=r["FGM"], fga100=r["FGA"], pts100=r["PTS"],
@@ -39,7 +45,7 @@ def build(tables, year):
     keep = original | {"scoring", "rebounding", "playmaking", "defense", "overall"}
     players = [{k: round(v, 9) if isinstance(v, float) else v for k, v in p.items() if k in keep}
                for p in ranked]
-    return dict(year=year, cutoff=cutoff, players=players,
+    return dict(year=year, pace=500, players=players,
                 updated=datetime.now(timezone.utc).isoformat(timespec="seconds"))
 
 

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CourtIndex — NBA Player Rankings</title>
+  <meta name="description" content="Explore NBA player ratings, season totals and per-game stats. Compare scoring, rebounding, playmaking and defense across the league or within a team.">
+  <link rel="icon" href="ball.svg">
+  <link rel="preconnect" href="https://cdn.nba.com">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" type="module"></script>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="./"><img width="34" height="34" src="ball.svg" alt="">Court<span>Index</span></a>
+  <nav><a href="./" aria-current="page">Rankings</a><button id="method">Methodology</button></nav>
+  <label class="season"><i data-icon="calendar"></i><select id="season" aria-label="Season"></select><i data-icon="down"></i></label>
+</div></header>
+<main class="wrap">
+  <section class="heading">
+    <div><div class="kicker">NBA &nbsp; / &nbsp; Regular Season</div><h1>Player Rankings</h1></div>
+    <div id="status" role="status">Loading rankings…</div>
+  </section>
+  <section id="leaders" aria-label="Season leaders"></section>
+  <section class="board" aria-label="Player rankings">
+    <div class="toolbar">
+      <div class="tabs" role="group" aria-label="View">
+        <button data-view="ratings" aria-pressed="true">Ratings</button>
+        <button data-view="perGame" aria-pressed="false">Per game</button>
+        <button data-view="totals" aria-pressed="false">Totals</button>
+      </div>
+      <div class="filters">
+        <label class="search"><i data-icon="search"></i><input placeholder="Search players" type="search" id="search" aria-label="Search players"></label>
+        <label class="team"><i data-icon="filter"></i><select id="team" aria-label="Filter by team"></select><i data-icon="down"></i></label>
+      </div>
+    </div>
+    <div class="scroll"><table><thead id="columns"></thead><tbody id="rows"></tbody></table></div>
+    <div id="empty" hidden>No players match your filters. <button id="clear">Clear filters</button></div>
+    <div class="pagination"><span id="count"></span><div id="pages"></div></div>
+  </section>
+  <footer><span id="source"></span><a href="https://www.nba.com/stats/players" target="_blank" rel="noopener">NBA Stats ↗</a></footer>
+</main>
+<dialog id="drawer" aria-labelledby="title"><button aria-label="Close" id="close" autofocus><i data-icon="close"></i></button><div id="panel"></div></dialog>
+</body>
+</html>

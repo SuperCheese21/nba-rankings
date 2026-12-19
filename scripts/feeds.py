@@ -2,7 +2,7 @@
 import time
 
 from nba_api.stats.endpoints import (
-    leaguedashplayerstats, leaguedashptstats, leaguedashptdefend, leaguehustlestatsplayer
+    leaguedashteamstats, leaguedashplayerstats, leaguedashptstats, leaguedashptdefend, leaguehustlestatsplayer
 )
 
 
@@ -10,6 +10,7 @@ def fetch(year):
     season = f"{year - 1}-{year % 100:02d}"
     stats = leaguedashplayerstats.LeagueDashPlayerStats
     requests = {
+        "teams": (leaguedashteamstats.LeagueDashTeamStats, dict(per_mode_detailed="Totals")),
         "base": (stats, dict(per_mode_detailed="Totals")),
         "rate": (stats, dict(per_mode_detailed="Per100Possessions")),
         "advanced": (stats, dict(measure_type_detailed_defense="Advanced")),
@@ -27,7 +28,7 @@ def fetch(year):
                 rows = next(iter(data.values()))
                 if not rows:
                     raise ValueError(f"Empty {table}")
-                results[table] = {int(r.get("PLAYER_ID") or r["CLOSE_DEF_PERSON_ID"]): r for r in rows}
+                results[table] = {int(r["TEAM_ID"] if table == "teams" else r.get("PLAYER_ID") or r["CLOSE_DEF_PERSON_ID"]): r for r in rows}
                 print(season, table, len(rows), flush=True)
                 break
             except Exception as error:
