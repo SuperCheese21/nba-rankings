@@ -7,13 +7,28 @@
   <meta name="description" content="Explore NBA player ratings, season totals and per-game stats. Compare scoring, rebounding, playmaking and defense across the league or within a team.">
   <link rel="icon" href="ball.svg">
   <link rel="preconnect" href="https://cdn.nba.com">
+  <script>
+    // Pick the palette before the first paint, including in storage-restricted tabs.
+    const systemDark = matchMedia('(prefers-color-scheme: dark)')
+    let savedTheme
+    try { savedTheme = localStorage.getItem('courtindex-theme') } catch {}
+    document.documentElement.dataset.theme = savedTheme || (systemDark.matches ? 'dark' : 'light')
+  </script>
   <link rel="stylesheet" href="style.css">
   <script src="app.js" type="module"></script>
 </head>
 <body>
 <header><div class="wrap nav">
   <a class="brand" href="./"><img width="34" height="34" src="ball.svg" alt="">Court<span>Index</span></a>
-  <nav><a href="./" aria-current="page">Rankings</a><button id="method">Methodology</button></nav>
+  <nav><a href="./" aria-current="page">Rankings</a><button id="method" aria-label="Methodology" title="Methodology">Methodology</button></nav>
+  <button id="theme" aria-label="Dark mode" type="button">
+    <svg class="moon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+      <path d="M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z"/>
+    </svg>
+    <svg class="sun" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5"/>
+    </svg>
+  </button>
   <label class="season"><i data-icon="calendar"></i><select id="season" aria-label="Season"></select><i data-icon="down"></i></label>
 </div></header>
 <main class="wrap">

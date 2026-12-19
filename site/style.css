@@ -14,8 +14,8 @@ svg,i{flex:none;display:inline-flex;vertical-align:middle}
 .wrap{width:min(1240px,92%);margin:auto}
 header{background:#11161f;color:white}
 .nav,nav,.brand,.heading,.season,.filters,.filters label,.toolbar,.tabs,.club,.metric,.pagination,#pages,.summary,.skill,.bio div,footer,#status,.name button,.tag,.score,.kicker{display:flex;align-items:center}
-.nav{height:72px;gap:56px}
-.brand{font-size:24px;letter-spacing:-1.1px;font-weight:810}
+.nav{height:72px;gap:12px}
+.brand{margin-right:44px;font-size:24px;letter-spacing:-1.1px;font-weight:810}
 .brand img{margin-right:10px}
 .brand span{color:var(--orange)}
 nav{height:100%;gap:32px;font-size:14px;font-weight:570;color:#b8c0cb}
@@ -23,7 +23,7 @@ nav a,nav button{height:100%;display:grid;align-items:center;position:relative}
 nav a,nav button:hover{color:white}
 nav a:after{content:'';position:absolute;bottom:0;width:100%;height:3px;background:var(--orange)}
 .season,.filters label{position:relative;border:1px solid var(--line);height:41px;border-radius:9px;gap:10px;padding:0 13px;font-size:13px;font-weight:550}
-.season{margin-left:auto;border-color:#3c424d;background:#1d2430;color:white;font-size:14px}
+.season{border-color:#3c424d;background:#1d2430;color:white;font-size:14px}
 label i{pointer-events:none}
 select{appearance:none;margin:0 -40px;padding:0 40px;height:100%;width:100%;border-radius:9px;position:relative;z-index:1}
 select option{background:white;color:var(--ink)}
@@ -130,12 +130,14 @@ dt{color:var(--muted)}dd{font-weight:650}
 .method p{color:#485368}
 .method h3{margin-bottom:0}
 @media(max-width:1040px){
-  .wrap{width:94%}.nav{gap:30px}#leaders{gap:12px}.card{height:170px;padding-top:14px;padding-bottom:14px}
+  .nav .brand{margin-right:18px}
+  .wrap{width:94%}.nav{gap:10px}#leaders{gap:12px}.card{height:170px;padding-top:14px;padding-bottom:14px}
   .first{margin-top:13px;font-size:15px}.score{margin-top:12px;font-size:20px}
   th,td{padding:0 8px}.rank{min-width:41px}.name button{font-size:13px;gap:7px}.metric i{width:48px}
   .toolbar{padding:14px}.filters input{width:120px}.tabs button{padding:9px 13px}
 }
 @media(max-width:760px){
+  header .nav .brand{margin-right:0}
   .wrap{width:calc(100% - 32px)}.nav{height:60px;gap:12px}.brand{font-size:19px}.brand img{width:28px;height:28px;margin-right:6px}
   nav a,.season i:first-child{display:none}nav{font-size:12px;order:2}.season{gap:4px;height:34px;padding:0 8px;font-size:12px}
   .season select{width:112px;margin:0 -30px 0 -9px;padding:0 26px 0 9px}
@@ -154,3 +156,50 @@ dt{color:var(--muted)}dd{font-weight:650}
   footer{gap:12px;font-size:10px}footer a{flex:none}.bio h2{font-size:30px}
 }
 @media(max-width:385px){.nav{gap:6px}.brand{font-size:17px}nav{font-size:11px}.season select{width:99px}.season{padding:0 4px}}
+
+#theme{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:9px;margin-left:auto;color:#d9e1ec;border:1px solid #3c424d}
+#theme:hover{background:#293241;color:white}
+:root:not([data-theme=dark]) .sun,[data-theme=dark] .moon{display:none}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --paper:#0d1119;--ink:#f0f3fa;--muted:#a1aec2;--line:#293446;
+  --surface:#161d29;--raised:#222d3e;
+}
+[data-theme=dark] header{background:#111722;box-shadow:0 1px var(--line)}
+[data-theme=dark] #theme{color:#ffb474}
+[data-theme=dark] :is(.board,dialog,td.name,option){background:var(--surface)}
+[data-theme=dark] .card{box-shadow:inset 0 0 0 1px #ffffff12}
+[data-theme=dark] :is(th,td){border-color:var(--line)}
+[data-theme=dark] th{background:#1a2332;color:#acb9cb}
+[data-theme=dark] :is(th[aria-sort=ascending],th[aria-sort=descending],th button:hover,.tabs button:hover){color:var(--ink)}
+[data-theme=dark] :is(th.name,td.name){box-shadow:none}
+[data-theme=dark] :is(.rank,td.gp,.tabs button,.method p){color:#b5c1d1}
+[data-theme=dark] .tabs{background:#0e141f}
+[data-theme=dark] .tabs button[aria-pressed=true]{background:#303e53;color:white}
+[data-theme=dark] .filters label{border-color:#39465a}
+[data-theme=dark] .filters label:focus-within{border-color:#89b2f6}
+[data-theme=dark] input::placeholder{color:#9ba8bb}
+[data-theme=dark] :is(.face,.skill i,.metric i){background:#303c50;border-color:#303c50}
+[data-theme=dark] .club .logo{filter:drop-shadow(0 0 1px #ffffffa6)}
+[data-theme=dark] :is(tbody tr:hover td,#close){background:var(--raised)}
+[data-theme=dark] .overall{background:#2e2223;color:#ff996d}
+[data-theme=dark] th.overall[aria-sort]{background:#3a2927;color:#ffa477}
+[data-theme=dark] :is(.method a,#empty button,#retry){color:#ffa87d}
+[data-theme=dark] dialog::backdrop{background:#03060aa8}
+[data-theme=dark] .scoring{--bar:#6a9fff}
+[data-theme=dark] .playmaking{--bar:#b28bff}
+[data-theme=dark] .rebounding{--bar:#2cc5a5}
+@media(max-width:760px){
+  #theme{height:34px;width:34px}
+  [data-theme=dark] :is(td.name,th.name){box-shadow:1px 0 var(--line)}
+}
+@media(max-width:520px){
+  .nav{gap:8px}
+  nav button{font-size:0;width:30px;display:flex;justify-content:center}
+  nav button:before{content:'?';font-size:14px;font-weight:650;line-height:19px;width:19px;border:1.5px solid;border-radius:50%}
+  nav{order:0}
+}
+@media(max-width:365px){
+  .nav{gap:4px}.brand{font-size:16px}.brand img{width:23px;height:23px}
+  .season select{width:94px}#theme{width:30px;border:none}
+}

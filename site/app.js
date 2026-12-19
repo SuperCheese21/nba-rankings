@@ -1,6 +1,27 @@
 import {teams} from './teams.js'
 
 const $ = id => document.getElementById(id)
+const themeButton = $('theme')
+function renderTheme(){
+  const dark = savedTheme ? savedTheme === 'dark' : systemDark.matches
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+  themeButton.setAttribute('aria-pressed', String(dark))
+  themeButton.title = dark ? 'Switch to light mode' : 'Switch to dark mode'
+}
+themeButton.onclick = () => {
+  savedTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'
+  try { localStorage.setItem('courtindex-theme', savedTheme) } catch {}
+  renderTheme()
+}
+systemDark.addEventListener('change', renderTheme)
+window.addEventListener('storage', event => {
+  if (event.key === 'courtindex-theme') {
+    savedTheme = event.newValue
+    renderTheme()
+  }
+})
+renderTheme()
+
 const icons = {
   down:'m6 9 6 6 6-6', right:'m9 6 6 6-6 6', left:'m15 6-6 6 6 6',
   arrow:'M12 4v16m-6-6 6 6 6-6', close:'M6 6l12 12M18 6 6 18',
