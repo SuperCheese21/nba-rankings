@@ -1,0 +1,46 @@
+name: Refresh NBA rankings
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: rankings
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Load most recent snapshot
+        run: |
+          git fetch origin snapshots
+          git worktree add --detach /tmp/snapshots FETCH_HEAD
+          cp /tmp/snapshots/current.json site/data/current.json
+      - name: Check game status
+        id: check
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]] || python scripts/schedule.py; then
+            echo "due=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-python@v5
+        if: steps.check.outputs.due == 'yes'
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Update season
+        if: steps.check.outputs.due == 'yes'
+        run: |
+          pip install -q -r requirements.txt
+          python scripts/refresh.py
+          cp site/data/current.json /tmp/snapshots/
+          cd /tmp/snapshots
+          git add current.json
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Update regular-season rankings'
+            git push origin HEAD:snapshots
+          fi

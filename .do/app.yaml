@@ -1,0 +1,17 @@
+name: nba-rankings
+region: sfo
+static_sites:
+  - name: rankings
+    github:
+      repo: SuperCheese21/nba-rankings
+      branch: main
+      deploy_on_push: true
+    source_dir: /site
+    output_dir: /
+ingress:
+  rules:
+    - match:
+        path:
+          prefix: /
+      component:
+        name: rankings
