@@ -2,10 +2,9 @@ name: nba-rankings
 region: sfo
 static_sites:
   - name: rankings
-    github:
-      repo: SuperCheese21/nba-rankings
+    git:
+      repo_clone_url: https://github.com/SuperCheese21/nba-rankings.git
       branch: main
-      deploy_on_push: true
     source_dir: /site
     output_dir: /
 ingress:
@@ -15,3 +14,6 @@ ingress:
           prefix: /
       component:
         name: rankings
+domains:
+  - domain: nba.stratospherelabs.io
+    type: PRIMARY

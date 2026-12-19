@@ -8,7 +8,7 @@ body,h1,h2,h3,dl,dd{margin:0}
 a{color:inherit;text-decoration:none}
 button,select,input{font:inherit;color:inherit;background:none;padding:0;border:none;min-width:0}
 button,select{cursor:pointer}
-button{transition:.15s}
+button{transition:transform .15s,box-shadow .15s,background-color .15s}
 :focus-visible{outline:3px solid #318cec;outline-offset:-3px}
 svg,i{flex:none;display:inline-flex;vertical-align:middle}
 .wrap{width:min(1240px,92%);margin:auto}
@@ -146,7 +146,7 @@ dt{color:var(--muted)}dd{font-weight:650}
   .filters{width:100%;gap:8px;flex-wrap:nowrap}.filters label{padding:0 9px;gap:6px;font-size:12px;min-width:0}
   .filters .team{width:43%}.team select{margin:0 -35px;padding:0 35px;width:calc(100% + 22px)}
   .search{flex:1}.search input{width:100%}.board{border-radius:12px}
-  .rank{min-width:27px;padding:0 4px}.name button{width:126px;white-space:normal;overflow-wrap:anywhere;font-size:12px}.face{height:30px;width:30px}
+  .gp{display:none}.rank{min-width:27px;padding:0 4px}.name button{width:144px;white-space:normal;overflow-wrap:anywhere;font-size:12px}.face{height:30px;width:30px}
   td.name,th.name{position:sticky;left:0;box-shadow:1px 0 0 #e9ecf1;padding:0 5px}
   td.name{background:white}td{height:57px}th{font-size:10px}
   .club{gap:3px;font-size:11px}.club .logo{width:21px}.metric,td{font-size:12px}

@@ -16,13 +16,20 @@ const formatYear = y => `${y-1}–${String(y).slice(-2)}`
 const fmt = (v, digits=1) => Number.isFinite(v) ? v.toFixed(digits) : '—'
 const percent = (a,b) => b ? fmt(a/b*100)+'%' : '—'
 const pct = v => Number.isFinite(v) ? fmt(v)+'%' : '—'
-const logo = code => `<img class="logo" alt="" src="https://cdn.nba.com/logos/nba/${teams[code].id}/primary/L/logo.svg">`
-const photo = (p,large=false) => `<img alt="" class="${large?'portrait':'face'}" src="https://cdn.nba.com/headshots/nba/latest/${large?'1040x760':'260x190'}/${Number(p.id)}.png" ${large?'':'loading="lazy"'}>`
+const logo = code => `<img referrerpolicy="no-referrer" class="logo" alt="" src="media/${teams[code].id}.svg">`
+const largePhotos = new Set([2544, 201142, 201566, 201935, 201939, 202695, 203076, 203507, 203954, 203999, 1628983, 1629029, 1641705])
+const photo = (p,large=false) => {
+  const id = Number(p.id)
+  const file = large && largePhotos.has(id) ? id+'-large' : id
+  return `<img alt="" class="${large?'portrait':'face'}" src="media/${file}.png" data-id="${id}" ${large?'':'loading="lazy"'}>`
+}
 document.addEventListener('error', e => {
   const img = e.target
   if (!(img instanceof HTMLImageElement)) return
-  if(img.src.includes('1040x760')) img.src = img.src.replace('1040x760','260x190')
-  else img.style.visibility='hidden'
+  if (img.dataset.id) {
+    img.src = `https://cdn.nba.com/headshots/nba/latest/260x190/${Number(img.dataset.id)}.png`
+    delete img.dataset.id
+  } else img.style.visibility='hidden'
 },true)
 
 const skills = ['scoring','rebounding','playmaking','defense']
@@ -71,8 +78,10 @@ function activate(data) {
 async function checkLatest(request = generation) {
   if ($('season').value !== 'current') return
   try {
-    const data = await getJSON(snapshot)
-    if (request===generation && (!dataset || Date.parse(data.updated)>Date.parse(dataset.updated))) activate(data)
+    const data = await getJSON(snapshot + '?v=' + Math.floor(Date.now()/300000))
+    if (data.pace!==500 || request!==generation) return
+    if (!dataset || Date.parse(data.updated)>Date.parse(dataset.updated)) activate(data)
+    else if (Date.now()-Date.parse(dataset.updated)>3*3600000) $('status').querySelector('span')?.classList.replace('fresh','old')
   } catch {
     if (!dataset && request===generation) $('status').innerHTML='Season unavailable. <button id="retry">Try again</button>'
   }
